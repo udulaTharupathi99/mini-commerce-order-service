@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option csharp_namespace = "MiniCommerce.OrderService.Infrastructure.GrpcContracts";
+package inventory;
+
+message StockRequest {
+  string productId = 1;
+  int32 quantity = 2;
+}
+
+message StockResponse {
+  bool available = 1;
+  string message = 2;
+}
+
+service InventoryGrpc {
+  rpc CheckStock (StockRequest) returns (StockResponse);
+}
